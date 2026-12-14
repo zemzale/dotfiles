@@ -1,11 +1,16 @@
-vim.o.complete = "o" -- use buffer and omnifunc
-vim.o.completeopt = "fuzzy,menuone,noselect,popup,preinsert" -- add 'popup' for docs (sometimes)
-vim.o.autocomplete = true
+local has_autocomplete = vim.fn.exists("+autocomplete") == 1
+vim.o.completeopt = "fuzzy,menuone,noselect,popup"
+if has_autocomplete then
+	vim.o.complete = "o"
+	vim.opt.completeopt:append("preinsert")
+	vim.o.autocomplete = true
+end
 vim.o.pumheight = 20
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
 		vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, {
+			autotrigger = not has_autocomplete,
 			-- Optional formating of items
 			convert = function(item)
 				-- Remove leading misc chars for abbr name,

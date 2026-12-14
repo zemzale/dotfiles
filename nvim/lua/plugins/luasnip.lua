@@ -2,7 +2,7 @@ return {
 	"L3MON4D3/LuaSnip",
 	tag = "v2.3.0", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
 	-- install jsregexp (optional!:).
-	build = "make install_jsregexp",
+	build = vim.fn.has("win32") == 0 and vim.fn.executable("make") == 1 and "make install_jsregexp" or nil,
 	config = function()
 		print("setitng up luasnip")
 		local ls = require("luasnip")

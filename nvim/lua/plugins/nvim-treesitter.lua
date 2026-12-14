@@ -1,6 +1,6 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	build = ":TSUpdate",
+	enabled = vim.fn.has("nvim-0.12") == 1,
 	branch = "main",
 	lazy = false,
 }
