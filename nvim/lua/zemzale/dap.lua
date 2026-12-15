@@ -47,7 +47,14 @@ end)
 vim.keymap.set("n", "<F2>", dap.continue)
 vim.keymap.set("n", "<F3>", dap.step_into)
 vim.keymap.set("n", "<F4>", dap.step_over)
-vim.keymap.set("n", "<F5>", dap.step_out)
+-- F5 doubles as "build and run game" outside a debug session (see game.lua).
+vim.keymap.set("n", "<F5>", function()
+	if dap.session() then
+		dap.step_out()
+	else
+		vim.cmd("GameRun")
+	end
+end)
 
 dap.listeners.before.attach.dapui_config = function()
 	ui.open()

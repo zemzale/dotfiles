@@ -38,6 +38,7 @@ require("zemzale.keymaps")
 require("zemzale.custom")
 require("zemzale.auto")
 require("zemzale.autocomplete")
+require("zemzale.game")
 
 require("zemzale.autoload").setup()
 
